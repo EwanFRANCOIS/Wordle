@@ -13,16 +13,21 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 using namespace std;
 
 int main() {
     // Correction de bug pour l'affichage des couleurs
-    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD mode = 0;
-    GetConsoleMode(h, &mode);
-    SetConsoleMode(h, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+    #ifdef _WIN32
+        HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+        DWORD mode = 0;
+        GetConsoleMode(h, &mode);
+        SetConsoleMode(h, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+    #endif
 
     srand(time(0));
 
